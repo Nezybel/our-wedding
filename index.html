@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,13 +6,26 @@
   <meta name="theme-color" content="#064e3b">
   <title>Evanie & Sosthene | Wedding Celebration</title>
   <meta name="description" content="Celebrate the wedding of Evanie and Sosthene on Saturday, 12 December 2026, in Yaoundé, Cameroon.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --green: #064e3b;
       --deep: #022c22;
       --gold: #c99127;
+      --gold-deep: #8f6212;   /* darker gold for small text: better contrast */
+      --gold-soft: #e8c875;
       --ivory: #fffaf0;
+      --cream: #f4ecd9;
       --ink: #24472e;
+      --muted: #5b6b5d;
+
+      --script: "Great Vibes", cursive;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Lato", Arial, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -23,591 +35,452 @@
       margin: 0;
       color: var(--ink);
       background: var(--ivory);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.7;
       text-align: center;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .topbar {
-      padding: 16px 12px;
-      background: var(--deep);
-      color: #e8c875;
+    img { max-width: 100%; }
+
+    /* ---------- Shared bits ---------- */
+    .eyebrow {
+      font: 700 11px var(--sans);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.25;
+      color: var(--green);
+      margin: 12px 0;
+    }
+
+    .gold-line {
+      width: 80px;
+      height: 2px;
+      margin: 22px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* French text: lighter and italic so the two languages are easy to tell apart */
+    .fr {
+      display: block;
+      font-style: italic;
+      color: var(--muted);
+      font-size: .93em;
+    }
+
+    section { padding: 80px 20px; }
+
+    .button {
+      display: inline-block;
+      padding: 13px 24px;
+      margin: 8px 4px 0;
+      background: var(--green);
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      text-decoration: none;
+      font: 700 12px var(--sans);
       letter-spacing: 2px;
-      font: 11px Arial, sans-serif;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .25s, color .25s, transform .25s;
+    }
+    .button:hover { background: var(--gold); color: var(--deep); transform: translateY(-2px); }
+    .button.light { background: transparent; color: var(--ivory); border-color: var(--gold-soft); }
+    .button.light:hover { background: var(--gold-soft); color: var(--deep); }
+    .button.ghost { background: transparent; color: var(--green); }
+    .button.ghost:hover { background: var(--green); color: #fff; }
+    .button:disabled { opacity: .6; cursor: wait; transform: none; }
+
+    /* ---------- Scroll reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      padding: 14px 12px;
+      background: var(--deep);
+      color: var(--gold-soft);
+      font: 700 11px var(--sans);
+      letter-spacing: 2.5px;
       text-transform: uppercase;
     }
 
+    /* ---------- Photo hero ---------- */
     .hero {
-      min-height: 650px;
-      padding: 90px 22px 70px;
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      position: relative;
-      overflow: hidden;
+      padding: 80px 20px;
+      color: var(--ivory);
       background:
-        radial-gradient(ellipse at 95% 5%, #c991272e, transparent 38%),
-        radial-gradient(ellipse at 5% 95%, #064e3b20, transparent 36%),
-        linear-gradient(145deg, #fffdf7, #f1ead9, #fffaf0);
-      border: 8px double #c9a65b;
-      outline: 1px solid #d7bc7c;
-      outline-offset: -17px;
-    }
-
-    .hero::before, .hero::after {
-      content: "❧";
-      position: absolute;
-      color: var(--gold);
-      font-size: 100px;
-      opacity: .65;
-      pointer-events: none;
+        linear-gradient(rgba(0, 35, 25, .45), rgba(0, 35, 25, .82)),
+        url("images/hero.jpeg") center 35% / cover no-repeat;
+      background-color: var(--deep);
     }
 
     .hero::before {
-      top: 20px;
-      left: 12px;
-      transform: rotate(-45deg);
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(232, 200, 117, .6);
+      pointer-events: none;
     }
 
-    .hero::after {
-      bottom: 12px;
-      right: 12px;
-      transform: rotate(135deg);
+    .hero-content { max-width: 760px; }
+
+    .hero .eyebrow { color: var(--gold-soft); }
+
+    .hero h1 {
+      font-family: var(--script);
+      font-weight: 400;
+      font-size: clamp(60px, 14vw, 128px);
+      line-height: 1.05;
+      margin: 18px 0 8px;
+      color: #fff;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, .35);
     }
 
-    .eyebrow {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font: 11px Arial, sans-serif;
-    }
-
-    h1 {
-      color: #c98a27;
-      font-size: clamp(48px, 10vw, 86px);
-      line-height: 1.08;
-      font-weight: normal;
+    .hero-tagline {
+      font-size: clamp(18px, 3vw, 22px);
       font-style: italic;
-      margin: 28px 0 20px;
+      color: #f4e6bd;
+      margin: 0 auto;
+      max-width: 540px;
     }
-
-    .intro {
-      max-width: 560px;
-      line-height: 1.8;
-      font-size: 17px;
-      margin: 0 auto 22px;
-    }
+    .hero-tagline .fr { color: #e2d3a6; }
 
     .date-card {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 15px;
-      margin: 14px 0 10px;
-      color: var(--green);
-      font-family: Arial, sans-serif;
+      gap: 18px;
+      margin: 34px 0 26px;
+      font-family: var(--sans);
     }
 
     .date-side {
-      border-top: 1px solid var(--green);
-      border-bottom: 1px solid var(--green);
-      padding: 8px;
-      font-size: 12px;
-      letter-spacing: 1px;
-      line-height: 1.7;
+      padding: 9px 10px;
+      border-top: 1px solid var(--gold-soft);
+      border-bottom: 1px solid var(--gold-soft);
+      font-size: 11px;
+      letter-spacing: 2px;
+      line-height: 1.8;
+      color: var(--gold-soft);
     }
 
     .date-main { line-height: 1; }
-    .date-main .month { color: var(--gold); font-size: 18px; }
+    .date-main .month { display: block; color: var(--gold-soft); font-size: 14px; letter-spacing: 3px; }
+    .date-main strong { display: block; font: 500 76px var(--serif); color: #fff; margin: 4px 0; }
+    .date-main .year { color: var(--gold-soft); font-size: 16px; letter-spacing: 3px; }
 
-    .date-main strong {
-      display: block;
-      font-size: 62px;
-      color: var(--green);
-    }
-
-    .date-main .year { color: var(--gold); font-size: 20px; }
-
-    .button {
-      display: inline-block;
-      padding: 13px 20px;
-      background: var(--green);
-      color: white;
-      border: 1px solid var(--gold);
+    .scroll-hint {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--gold-soft);
+      font: 11px var(--sans);
+      letter-spacing: 3px;
       text-decoration: none;
-      font: 13px Arial, sans-serif;
-      margin: 12px 4px 0;
+      animation: bob 2.2s ease-in-out infinite;
+    }
+    @keyframes bob { 50% { transform: translate(-50%, 7px); } }
+
+    /* ---------- Countdown ---------- */
+    .countdown-section {
+      padding: 64px 18px;
+      background: var(--green);
+      color: var(--ivory);
+      border-top: 3px solid var(--gold);
+      border-bottom: 3px solid var(--gold);
+    }
+    .countdown-section .eyebrow { color: var(--gold-soft); letter-spacing: 4px; }
+    .countdown-title { font-weight: 500; font-size: clamp(28px, 5vw, 42px); margin: 12px 0; }
+    .countdown-subtitle { color: #f1dfad; margin: 0; }
+
+    .countdown-timer {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 32px auto 22px;
     }
 
-    section { padding: 65px 20px; }
-
-    .section-title {
-      font-weight: normal;
-      font-size: clamp(28px, 5vw, 40px);
+    .countdown-unit {
+      width: 104px;
+      padding: 18px 8px 14px;
+      background: var(--ivory);
       color: var(--green);
-      margin: 13px 0;
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+    }
+    .countdown-unit span { display: block; font: 500 42px/1.1 var(--serif); }
+    .countdown-unit small { display: block; margin-top: 6px; font: 700 10px var(--sans); letter-spacing: 2px; color: var(--gold-deep); }
+    .countdown-message { color: #f1dfad; font-style: italic; margin: 0; }
+
+    .calendar-buttons { margin-top: 18px; }
+
+    /* ---------- Schedule timeline ---------- */
+    .schedule { background: #fff; }
+
+    .timeline {
+      position: relative;
+      max-width: 640px;
+      margin: 48px auto 0;
+      padding-left: 46px;
+      text-align: left;
     }
 
-    .gold-line {
-      height: 2px;
-      width: 75px;
-      background: var(--gold);
-      margin: 20px auto;
-    }
-
-    .schedule { background: white; }
-
-    .schedule-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      max-width: 850px;
-      margin: 35px auto 0;
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(var(--gold), rgba(201, 145, 39, .25));
     }
 
     .event {
-      padding: 28px 18px;
+      position: relative;
+      margin-bottom: 26px;
+      padding: 26px 26px 24px;
+      background: var(--ivory);
+      border: 1px solid #ecdcb2;
       border-top: 4px solid var(--green);
-      border-bottom: 1px solid #d7bc7c;
-      background: #fffdf8;
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(6, 78, 59, .09);
+    }
+    .event:last-child { margin-bottom: 0; }
+
+    .event::before {
+      content: attr(data-icon);
+      position: absolute;
+      left: -46px;
+      top: 22px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      background: var(--ivory);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
     }
 
-    .event .time {
-      font: bold 14px Arial, sans-serif;
-      letter-spacing: 1px;
-      color: var(--gold);
-    }
+    .event .time { font: 700 13px var(--sans); letter-spacing: 1.5px; color: var(--gold-deep); }
+    .event h3 { margin: 8px 0 10px; font-size: 26px; font-weight: 600; line-height: 1.25; color: var(--green); }
+    .event p { margin: 0; }
 
-    .event h3 {
+    .map-link {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 7px 14px;
+      font: 700 11px var(--sans);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
       color: var(--green);
-      font-size: 21px;
-      font-weight: normal;
-      line-height: 1.5;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      transition: background .25s, color .25s;
     }
+    .map-link:hover { background: var(--green); color: #fff; }
 
-    .event p { line-height: 1.8; }
+    /* ---------- Invitation ---------- */
+    .invitation { background: var(--cream); }
+    .invitation-text { max-width: 720px; margin: 0 auto; font-size: 20px; }
+    .invitation-text .fr { margin-top: 22px; }
 
-    .invitation { background: #f1ead8; }
+    .bible { max-width: 680px; margin: 22px auto 8px; color: var(--green); font-style: italic; font-size: 22px; line-height: 1.7; }
+    .bible.fr-verse { color: var(--muted); font-size: 19px; }
+    .bible-ref { font: 700 12px var(--sans); letter-spacing: 2px; color: var(--gold-deep); }
 
-    .invitation-text {
-      max-width: 720px;
-      margin: auto;
-      line-height: 1.9;
-      font-size: 17px;
-    }
-
-    .bible {
-      color: var(--green);
-      font-style: italic;
-      font-size: 19px;
-      max-width: 680px;
-      margin: 25px auto 10px;
-      line-height: 1.8;
-    }
-
-    .bible-ref {
-      color: var(--gold);
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
+    /* ---------- Gallery ---------- */
     .gallery { background: var(--ivory); }
+    .gallery-intro { max-width: 640px; margin: 0 auto; }
 
-    .gallery-note {
-      max-width: 600px;
-      margin: auto;
-      line-height: 1.8;
-    }
+    .wedding-slideshow { max-width: 880px; margin: 38px auto 10px; }
 
-    .gallery-placeholder {
-      max-width: 600px;
-      margin: 30px auto 0;
-      border: 1px dashed var(--gold);
-      padding: 28px 18px;
-      line-height: 1.8;
-      background: white;
-    }
-
-    .contact {
-      background: var(--green);
-      color: white;
-    }
-
-    .contact .section-title { color: #efd58b; }
-    .contact p { line-height: 1.8; overflow-wrap: anywhere; }
-    .contact a { color: #efd58b; }
-
-    footer {
+    .slideshow-frame {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
       background: var(--deep);
-      color: #e5c778;
-      padding: 27px 15px;
-      font-size: 13px;
-      line-height: 1.9;
+      border: 4px solid var(--gold);
+      border-radius: 4px;
+      box-shadow: 0 16px 40px rgba(2, 44, 34, .25);
     }
 
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .slide.active { opacity: 1; }
+
+    .slideshow-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--gold-soft);
+      border-radius: 50%;
+      background: rgba(2, 44, 34, .78);
+      color: var(--ivory);
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .25s;
+    }
+    .slideshow-arrow:hover { background: var(--green); }
+    .slideshow-prev { left: 12px; }
+    .slideshow-next { right: 12px; }
+
+    .slideshow-caption { min-height: 1.7em; margin: 16px 0 6px; font-style: italic; color: var(--green); }
+
+    .slideshow-dots { display: flex; justify-content: center; gap: 10px; margin: 8px 0 0; }
+    .slideshow-dot {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: #e8dfca;
+      cursor: pointer;
+    }
+    .slideshow-dot.active { background: var(--green); outline: 2px solid var(--gold); outline-offset: 1px; }
+
+    /* Upload box (now below the slideshow) */
+    .upload-box {
+      max-width: 620px;
+      margin: 64px auto 0;
+      padding: 34px 22px;
+      background: #fff;
+      border: 1px dashed var(--gold);
+      border-radius: 8px;
+    }
+    .upload-box h3 { margin: 0 0 6px; font-size: 28px; font-weight: 600; color: var(--green); }
+    .upload-box input[type="file"] { display: block; max-width: 100%; margin: 22px auto; font: 14px var(--sans); }
+    #uploadStatus { margin: 16px 0 0; font-size: 17px; }
+
+    /* ---------- RSVP ---------- */
+    .contact { background: var(--green); color: #fff; }
+    .contact .eyebrow { color: var(--gold-soft); }
+    .contact .section-title { color: #efd58b; }
+    .contact .fr { color: #d9e6dc; }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      max-width: 700px;
+      margin: 32px auto;
+    }
+
+    .contact-card {
+      flex: 1 1 260px;
+      padding: 24px 18px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(232, 200, 117, .5);
+      border-radius: 8px;
+    }
+    .contact-card strong { display: block; margin-bottom: 4px; font-size: 22px; color: #efd58b; font-weight: 600; }
+    .contact-card a.tel { color: #fff; text-decoration: none; font: 700 16px var(--sans); letter-spacing: 1px; }
+
+    .whatsapp {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 9px 18px;
+      background: #1faa59;
+      color: #fff;
+      border-radius: 22px;
+      text-decoration: none;
+      font: 700 12px var(--sans);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: background .25s;
+    }
+    .whatsapp:hover { background: #178a47; }
+
+    .gift-note { max-width: 560px; margin: 0 auto; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 34px 15px;
+      background: var(--deep);
+      color: var(--gold-soft);
+      font: 12px/2 var(--sans);
+      letter-spacing: 1.5px;
+    }
+    footer .script { display: block; font: 34px var(--script); letter-spacing: 0; color: #f1d58c; }
+
+    /* ---------- Mobile ---------- */
     @media (max-width: 600px) {
-      .hero { min-height: 600px; padding: 75px 22px; }
-      .hero::before, .hero::after { font-size: 70px; }
-      .date-card { gap: 7px; }
-      .date-side { padding: 7px 4px; font-size: 10px; }
-      .date-main strong { font-size: 52px; }
-      .schedule-grid { grid-template-columns: 1fr; max-width: 420px; }
-      section { padding: 50px 18px; }
+      body { font-size: 18px; }
+      section { padding: 58px 18px; }
+      .hero { padding: 70px 18px; }
+      .hero::before { inset: 10px; }
+      .date-card { gap: 10px; }
+      .date-side { font-size: 10px; letter-spacing: 1px; }
+      .date-main strong { font-size: 62px; }
+      .countdown-timer { gap: 8px; }
+      .countdown-unit { width: 76px; padding: 14px 4px 11px; }
+      .countdown-unit span { font-size: 30px; }
+      .timeline { padding-left: 40px; }
+      .timeline::before { left: 12px; }
+      .event { padding: 22px 18px 20px; }
+      .event::before { left: -40px; width: 28px; height: 28px; font-size: 14px; }
+      .slideshow-frame { aspect-ratio: 4 / 3; }
+      .slideshow-arrow { width: 38px; height: 38px; }
     }
-    
-.countdown-section {
-  padding: 48px 18px;
-  background: #064e3b;
-  color: #fffaf0;
-  border-top: 3px solid #c99127;
-  border-bottom: 3px solid #c99127;
-}
 
-.countdown-label {
-  color: #e8c875;
-  letter-spacing: 4px;
-  font: 12px Arial, sans-serif;
-}
-
-.countdown-title {
-  font-size: clamp(26px, 5vw, 40px);
-  font-weight: normal;
-  margin: 15px 0;
-}
-
-.countdown-subtitle {
-  color: #f1dfad;
-  line-height: 1.8;
-}
-
-.countdown-timer {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 30px auto 20px;
-}
-
-.countdown-unit {
-  width: 100px;
-  padding: 18px 8px;
-  background: #fffaf0;
-  color: #064e3b;
-  border: 1px solid #c99127;
-  border-radius: 5px;
-}
-
-.countdown-unit span {
-  display: block;
-  font: 36px Georgia, serif;
-  color: #064e3b;
-}
-
-.countdown-unit small {
-  display: block;
-  margin-top: 8px;
-  font: 10px Arial, sans-serif;
-  letter-spacing: 2px;
-  color: #9a6b16;
-}
-
-.countdown-message {
-  color: #f1dfad;
-  font-style: italic;
-  line-height: 1.8;
-}
-
-@media (max-width: 420px) {
-  .countdown-timer {
-    gap: 8px;
-  }
-
-  .countdown-unit {
-    width: 76px;
-    padding: 14px 5px;
-  }
-
-  .countdown-unit span {
-    font-size: 29px;
-  }
-}
-
-/* Wedding couple hero photo */
-.couple-hero {
-  position: relative;
-  min-height: 620px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 70px 20px;
-  background:
-    linear-gradient(
-      rgba(0, 35, 25, 0.35),
-      rgba(0, 35, 25, 0.75)
-    ),
-    url("images/hero.jpeg") center 35% / cover no-repeat;
-  color: #fffaf0;
-  text-align: center;
-}
-
-.couple-hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 850px;
-}
-
-.couple-hero-label {
-  color: #f1d58c;
-  font-size: 13px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}
-
-.couple-hero h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(46px, 9vw, 90px);
-  font-weight: normal;
-  line-height: 1.15;
-  margin: 24px 0;
-  color: #fffaf0;
-}
-
-.couple-hero-date {
-  color: #f1d58c;
-  font-size: 17px;
-  letter-spacing: 3px;
-}
-
-.couple-hero-divider {
-  width: 100px;
-  height: 2px;
-  background: #d4af37;
-  margin: 25px auto;
-}
-
-@media (max-width: 600px) {
-  .couple-hero {
-    min-height: 540px;
-    background-position: center center;
-  }
-}
-    
-/* Elegant couple photo gallery */
-.couple-gallery {
-  background: #fffaf0;
-  padding: 65px 20px;
-}
-
-.couple-gallery-intro {
-  max-width: 650px;
-  margin: 0 auto 35px;
-  line-height: 1.9;
-  color: #526454;
-}
-
-.couple-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 950px;
-  margin: 35px auto 0;
-}
-
-.couple-gallery-item {
-  overflow: hidden;
-  border: 3px solid #c99127;
-  background: #f1ead8;
-  border-radius: 3px;
-  min-height: 220px;
-}
-
-.couple-gallery-item img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 220px;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.couple-gallery-item:hover img {
-  transform: scale(1.04);
-}
-
-.couple-gallery-item:first-child {
-  grid-column: span 2;
-}
-
-.couple-gallery-item:first-child img {
-  height: 420px;
-}
-
-@media (max-width: 600px) {
-  .couple-gallery-grid {
-    gap: 10px;
-  }
-
-  .couple-gallery-item,
-  .couple-gallery-item img {
-    min-height: 150px;
-  }
-
-  .couple-gallery-item:first-child img {
-    height: 250px;
-  }
-}
-
-/* Wedding photo slideshow */
-.wedding-slideshow {
-  max-width: 850px;
-  margin: 35px auto;
-}
-
-.slideshow-frame {
-  position: relative;
-  overflow: hidden;
-  background: #022c22;
-  border: 4px solid #c99127;
-  aspect-ratio: 16 / 10;
-}
-
-.slideshow-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.slideshow-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border: 1px solid #e8c875;
-  border-radius: 50%;
-  background: rgba(2, 44, 34, 0.88);
-  color: #fffaf0;
-  font-size: 27px;
-  cursor: pointer;
-}
-
-.slideshow-prev { left: 12px; }
-.slideshow-next { right: 12px; }
-
-.slideshow-caption {
-  margin: 14px 0;
-  color: #064e3b;
-  font-style: italic;
-}
-
-.slideshow-dots {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin: 18px 0;
-}
-
-.slideshow-dot {
-  width: 11px;
-  height: 11px;
-  padding: 0;
-  border: 1px solid #c99127;
-  border-radius: 50%;
-  background: #e8dfca;
-  cursor: pointer;
-}
-
-.slideshow-dot.active {
-  background: #064e3b;
-  outline: 2px solid #c99127;
-}
-
-@media (max-width: 600px) {
-  .slideshow-frame {
-    aspect-ratio: 4 / 3;
-  }
-
-  .slideshow-arrow {
-    width: 38px;
-    height: 38px;
-  }
-}
-
+    /* Respect people who prefer less motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .scroll-hint { animation: none; }
+      .slide { transition: none; }
+    }
   </style>
 </head>
 
 <body>
-  
-<section class="couple-hero">
-  <div class="couple-hero-content">
-    <p class="couple-hero-label">
-      Together with our families
-    </p>
-
-    <h1>Evanie &amp; Sosthene</h1>
-
-    <div class="couple-hero-divider"></div>
-
-    <p class="couple-hero-date">
-      12 DECEMBER 2026
-    </p>
-
-    <p>
-      Two hearts. One beautiful beginning.
-    </p>
-
-    <a href="#countdown" class="button">
-      Explore Our Wedding
-    </a>
-  </div>
-</section>
 
   <header class="topbar">
-    Evanie & Sosthene · Our Wedding · Notre mariage
+    Evanie &amp; Sosthene · Our Wedding · Notre mariage
   </header>
 
-  <main>
-    
-<section class="countdown-section" id="countdown">
-  <p class="countdown-label">OUR FOREVER BEGINS IN</p>
-  <h2 class="countdown-title">Counting Down to Our Wedding</h2>
-  <p class="countdown-subtitle">Evanie &amp; Sosthene · 12 December 2026</p>
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <div class="eyebrow">Together with our families</div>
 
-  <div class="countdown-timer">
-    <div class="countdown-unit">
-      <span id="count-days">--</span>
-      <small>DAYS</small>
-    </div>
-    <div class="countdown-unit">
-      <span id="count-hours">--</span>
-      <small>HOURS</small>
-    </div>
-    <div class="countdown-unit">
-      <span id="count-minutes">--</span>
-      <small>MINUTES</small>
-    </div>
-    <div class="countdown-unit">
-      <span id="count-seconds">--</span>
-      <small>SECONDS</small>
-    </div>
-  </div>
+      <h1>Evanie &amp; Sosthene</h1>
 
-  <p class="countdown-message" id="countdown-message">
-    Every second brings us closer to forever.
-  </p>
-</section>
-
-    <section class="hero">
-      <div class="eyebrow">Two hearts, one beautiful story</div>
-      <h1>Evanie<br>&amp;<br>Sosthene</h1>
-
-      <p class="intro">
-        With grateful hearts, we invite you to celebrate
-        the beginning of our forever.
-        <br>
-        Avec des cœurs reconnaissants, nous vous invitons
-        à célébrer le début de notre vie à deux.
+      <p class="hero-tagline">
+        With grateful hearts, we invite you to celebrate the beginning of our forever.
+        <span class="fr">Avec des cœurs reconnaissants, nous vous invitons à célébrer le début de notre vie à deux.</span>
       </p>
 
       <div class="date-card">
@@ -620,422 +493,459 @@
         <div class="date-side">9:30 AM<br>09H30</div>
       </div>
 
-      <a class="button" href="#schedule">
-        Wedding programme · Programme
-      </a>
+      <a class="button light" href="#schedule">Wedding programme · Programme</a>
+    </div>
+
+    <a class="scroll-hint" href="#countdown" aria-label="Scroll down">SCROLL ↓</a>
+  </section>
+
+  <main>
+
+    <!-- ===== COUNTDOWN ===== -->
+    <section class="countdown-section" id="countdown">
+      <div class="reveal">
+        <div class="eyebrow">Our forever begins in</div>
+        <h2 class="countdown-title">Counting Down to Our Wedding</h2>
+        <p class="countdown-subtitle">Evanie &amp; Sosthene · 12 December 2026</p>
+
+        <div class="countdown-timer">
+          <div class="countdown-unit"><span id="count-days">--</span><small>DAYS</small></div>
+          <div class="countdown-unit"><span id="count-hours">--</span><small>HOURS</small></div>
+          <div class="countdown-unit"><span id="count-minutes">--</span><small>MINUTES</small></div>
+          <div class="countdown-unit"><span id="count-seconds">--</span><small>SECONDS</small></div>
+        </div>
+
+        <p class="countdown-message" id="countdown-message">Every second brings us closer to forever.</p>
+
+        <div class="calendar-buttons">
+          <a class="button light" id="google-cal" target="_blank" rel="noopener" href="#">Add to Google Calendar</a>
+          <a class="button light" id="ics-cal" href="#">Download for Apple / Outlook</a>
+        </div>
+      </div>
     </section>
 
+    <!-- ===== SCHEDULE ===== -->
     <section class="schedule" id="schedule">
-      <div class="eyebrow">Save the date · Réservez la date</div>
-      <h2 class="section-title">
-        Our Wedding Day<br>Notre jour de mariage
-      </h2>
-      <div class="gold-line"></div>
+      <div class="reveal">
+        <div class="eyebrow">Save the date · Réservez la date</div>
+        <h2 class="section-title">Our Wedding Day<br><span class="fr">Notre jour de mariage</span></h2>
+        <div class="gold-line"></div>
+      </div>
 
-      <div class="schedule-grid">
-        <article class="event">
+      <div class="timeline">
+
+        <article class="event reveal" data-icon="💍">
           <div class="time">09:30 AM · 09H30</div>
-          <h3>Civil Wedding<br>Mariage civil</h3>
+          <h3>Civil Wedding<span class="fr">Mariage civil</span></h3>
           <p>
             Mairie d'Ékounou<br>
-            Yaoundé 4, Cameroon<br>Cameroun
+            Yaoundé 4, Cameroon<span class="fr">Yaoundé 4, Cameroun</span>
           </p>
+          <a class="map-link" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Mairie+d%27Ekounou+Yaounde+4+Cameroon">
+            📍 View on map · Voir la carte
+          </a>
         </article>
 
-        <article class="event">
+        <article class="event reveal" data-icon="⛪">
           <div class="time">12:30 PM · 12H30</div>
-          <h3>Church Wedding<br>Mariage à l'église</h3>
+          <h3>Church Wedding<span class="fr">Mariage à l'église</span></h3>
           <p>
             Espace Vert<br>
             Carrefour Mbombo
           </p>
+          <a class="map-link" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Espace+Vert+Carrefour+Mbombo+Yaounde+Cameroon">
+            📍 View on map · Voir la carte
+          </a>
         </article>
 
-        <article class="event">
+        <article class="event reveal" data-icon="🥂">
           <div class="time">02:30 PM · 14H30</div>
-          <h3>Cocktail Hour<br>Vin d'honneur</h3>
+          <h3>Cocktail Hour<span class="fr">Vin d'honneur</span></h3>
           <p>
-            Immediately after the church ceremony,
-            before the reception.
-            <br>
-            Après la cérémonie religieuse,
-            avant la réception.
+            Immediately after the church ceremony.
+            <span class="fr">Juste après la cérémonie religieuse.</span>
           </p>
         </article>
+
       </div>
     </section>
 
+    <!-- ===== INVITATION ===== -->
     <section class="invitation">
-      <div class="eyebrow">An invitation from the heart</div>
-      <h2 class="section-title">
-        Invitation Note<br>Mot d'invitation
-      </h2>
-      <div class="gold-line"></div>
+      <div class="reveal">
+        <div class="eyebrow">An invitation from the heart</div>
+        <h2 class="section-title">Invitation Note<br><span class="fr">Mot d'invitation</span></h2>
+        <div class="gold-line"></div>
 
-      <p class="invitation-text">
-        In gratitude to God for His blessings, the
-        <strong>MOUAFO and WA families</strong> are delighted
-        to invite you to celebrate their children's wedding.
-        We invite you to witness this blessed union and share
-        a day filled with love, faith and fellowship.
-        <br><br>
-        Dans la gratitude envers Dieu pour ses bénédictions,
-        les familles <strong>MOUAFO et WA</strong> ont la joie
-        de vous inviter à célébrer le mariage de leurs enfants.
-        Nous vous invitons à être témoins de cette union bénie
-        et à partager une journée remplie d'amour, de foi
-        et de fraternité.
-      </p>
+        <p class="invitation-text">
+          In gratitude to God for His blessings, the
+          <strong>MOUAFO and WA families</strong> are delighted
+          to invite you to celebrate their children's wedding.
+          We invite you to witness this blessed union and share
+          a day filled with love, faith and fellowship.
+          <span class="fr">
+            Dans la gratitude envers Dieu pour ses bénédictions,
+            les familles <strong>MOUAFO et WA</strong> ont la joie
+            de vous inviter à célébrer le mariage de leurs enfants.
+            Nous vous invitons à être témoins de cette union bénie
+            et à partager une journée remplie d'amour, de foi
+            et de fraternité.
+          </span>
+        </p>
 
-      <div class="gold-line"></div>
-      <div class="eyebrow">Our Bible verse · Notre verset biblique</div>
+        <div class="gold-line"></div>
+        <div class="eyebrow">Our Bible verse · Notre verset biblique</div>
 
-      <p class="bible">
-        “Where you go I will go, and where you stay I will stay.
-        Your people will be my people and your God my God.”
-      </p>
-
-      <p class="bible">
-        « Où tu iras j'irai, où tu demeureras je demeurerai ;
-        ton peuple sera mon peuple, et ton Dieu sera mon Dieu. »
-      </p>
-
-      <p class="bible-ref">RUTH 1:16 · RUTH 1:16</p>
+        <p class="bible">
+          “Where you go I will go, and where you stay I will stay.
+          Your people will be my people and your God my God.”
+        </p>
+        <p class="bible fr-verse">
+          « Où tu iras j'irai, où tu demeureras je demeurerai ;
+          ton peuple sera mon peuple, et ton Dieu sera mon Dieu. »
+        </p>
+        <p class="bible-ref">RUTH 1:16</p>
+      </div>
     </section>
 
+    <!-- ===== GALLERY (slideshow first, upload below) ===== -->
     <section class="gallery" id="gallery">
-      <div class="eyebrow">Memories together · Nos souvenirs</div>
-      <h2 class="section-title">
-        Share the Love<br>Partageons l'amour
-      </h2>
-      <div class="gold-line"></div>
+      <div class="reveal">
+        <div class="eyebrow">Our favourite moments · Nos moments préférés</div>
+        <h2 class="section-title">Two Hearts, One Story<br><span class="fr">Deux cœurs, une histoire</span></h2>
+        <div class="gold-line"></div>
 
-      <p class="gallery-note">
-        Help us preserve every smile, every embrace and
-        every beautiful moment of our wedding.
-        <br>
-        Aidons-nous à garder en mémoire chaque sourire,
-        chaque étreinte et chaque beau moment de notre mariage.
-      </p>
+        <p class="gallery-intro">
+          Every photograph tells a little part of our love story.
+          We can't wait to begin this new chapter together.
+          <span class="fr">
+            Chaque photo raconte une partie de notre histoire d'amour.
+            Nous avons hâte de commencer ce nouveau chapitre ensemble.
+          </span>
+        </p>
 
-      
-<div class="gallery-placeholder">
-  <h3 style="color:#064e3b;">Wedding Photo Upload</h3>
-  <p>Share your favourite wedding memories with us.</p>
-  <p>Partagez vos plus beaux souvenirs de mariage.</p>
+        <div class="wedding-slideshow" id="slideshow" aria-roledescription="carousel" aria-label="Photos of Evanie and Sosthene">
+          <div class="slideshow-frame" id="slideshow-frame">
+            <button type="button" class="slideshow-arrow slideshow-prev" id="slideshow-prev" aria-label="Previous photo">&#8249;</button>
+            <button type="button" class="slideshow-arrow slideshow-next" id="slideshow-next" aria-label="Next photo">&#8250;</button>
+          </div>
+          <p class="slideshow-caption" id="slideshow-caption" aria-live="polite"></p>
+          <div class="slideshow-dots" id="slideshow-dots"></div>
+        </div>
+      </div>
 
-  <input
-    type="file"
-    id="weddingPhotos"
-    accept="image/jpeg,image/png,image/webp,image/heic"
-    multiple
-    style="display:block;max-width:100%;margin:20px auto;"
-  >
+      <div class="upload-box reveal">
+        <div class="eyebrow">Share the love · Partageons l'amour</div>
+        <h3>Wedding Photo Upload</h3>
+        <p>
+          Help us keep every smile, every embrace and every beautiful moment of our wedding.
+          <span class="fr">Aidez-nous à garder en mémoire chaque sourire, chaque étreinte et chaque beau moment.</span>
+        </p>
 
-  <button
-    type="button"
-    class="button"
-    id="uploadPhotos"
-    style="cursor:pointer;"
-  >
-    Upload Photos · Envoyer les photos
-  </button>
+        <input type="file" id="weddingPhotos" accept="image/jpeg,image/png,image/webp,image/heic,.heic" multiple>
 
-  <p id="uploadStatus" role="status" aria-live="polite">
-    Select your photos to get started.
-    <br>
-    Sélectionnez vos photos pour commencer.
-  </p>
-</div>
+        <button type="button" class="button" id="uploadPhotos">Upload Photos · Envoyer les photos</button>
 
-<div class="couple-gallery">
-  <div class="eyebrow">Our favourite moments</div>
-
-  <h2 class="section-title">
-    Two Hearts, One Story
-  </h2>
-
-  <div class="gold-line"></div>
-
-  <p class="couple-gallery-intro">
-    Every photograph tells a little part of our love story.
-    We can't wait to begin this new chapter together.
-    <br>
-    Chaque photo raconte une partie de notre histoire d'amour.
-    Nous avons hâte de commencer ce nouveau chapitre ensemble.
-  </p>
-
-  <div class="couple-gallery-grid">
-
-<div class="wedding-slideshow">
-  <div class="slideshow-frame">
-    <img
-      id="slideshow-image"
-      src="images/couple1.jpeg"
-      alt="Evanie and Sosthene together"
-    >
-
-    <button
-      type="button"
-      class="slideshow-arrow slideshow-prev"
-      id="slideshow-prev"
-      aria-label="Previous photo"
-    >&#8249;</button>
-
-    <button
-      type="button"
-      class="slideshow-arrow slideshow-next"
-      id="slideshow-next"
-      aria-label="Next photo"
-    >&#8250;</button>
-  </div>
-
-  <p class="slideshow-caption" id="slideshow-caption">
-    A beautiful memory of Evanie &amp; Sosthene
-  </p>
-
-  <div class="slideshow-dots" id="slideshow-dots">
-    <button class="slideshow-dot active" aria-label="Show photo 1" type="button"></button>
-    <button class="slideshow-dot" aria-label="Show photo 2" type="button"></button>
-    <button class="slideshow-dot" aria-label="Show photo 3" type="button"></button>
-    <button class="slideshow-dot" aria-label="Show photo 4" type="button"></button>
-  </div>
-</div>
-
-    
-</div>
-
+        <p id="uploadStatus" role="status" aria-live="polite">
+          Select your photos to get started.
+          <span class="fr">Sélectionnez vos photos pour commencer.</span>
+        </p>
+      </div>
     </section>
 
-    <section class="contact">
-      <div class="eyebrow">Celebrate with us · Célébrez avec nous</div>
-      <h2 class="section-title">RSVP · Confirmation</h2>
-      <div class="gold-line"></div>
+    <!-- ===== RSVP ===== -->
+    <section class="contact" id="rsvp">
+      <div class="reveal">
+        <div class="eyebrow">Celebrate with us · Célébrez avec nous</div>
+        <h2 class="section-title">RSVP · Confirmation</h2>
+        <div class="gold-line"></div>
 
-      <p>
-        Please contact our representatives to confirm your attendance.
-        <br>
-        Veuillez contacter nos représentants pour confirmer votre présence.
-      </p>
+        <p>
+          Please contact our representatives to confirm your attendance.
+          <span class="fr">Veuillez contacter nos représentants pour confirmer votre présence.</span>
+        </p>
 
-      <p>
-        <strong>Nguelewe Frannel</strong><br>
-        <a href="tel:+237683524646">+237 683 524 646</a>
-      </p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <strong>Nguelewe Frannel</strong>
+            <a class="tel" href="tel:+237683524646">+237 683 524 646</a><br>
+            <a class="whatsapp" target="_blank" rel="noopener"
+               href="https://wa.me/237683524646?text=Hello%2C%20I%20would%20like%20to%20confirm%20my%20attendance%20at%20Evanie%20%26%20Sosthene's%20wedding.">
+              WhatsApp
+            </a>
+          </div>
 
-      <p>
-        <strong>Ulrich Kenne</strong><br>
-        <a href="tel:+237691892985">+237 691 892 985</a>
-      </p>
+          <div class="contact-card">
+            <strong>Ulrich Kenne</strong>
+            <a class="tel" href="tel:+237691892985">+237 691 892 985</a><br>
+            <a class="whatsapp" target="_blank" rel="noopener"
+               href="https://wa.me/237691892985?text=Hello%2C%20I%20would%20like%20to%20confirm%20my%20attendance%20at%20Evanie%20%26%20Sosthene's%20wedding.">
+              WhatsApp
+            </a>
+          </div>
+        </div>
 
-      <p>
-        Gifts are greatly appreciated in cash.
-        <br>
-        Tous les dons seront grandement appréciés en espèces.
-      </p>
+        <p class="gift-note">
+          Gifts are greatly appreciated in cash.
+          <span class="fr">Tous les dons seront grandement appréciés en espèces.</span>
+        </p>
+      </div>
     </section>
   </main>
 
   <footer>
-    MADE WITH LOVE · FAIT AVEC AMOUR
-    <br>
-    Evanie &amp; Sosthene · 12 December 2026
-    <br>
-    Emerald Green, Gold &amp; Ivory
-    <br>
-    Vert émeraude, or et ivoire
+    <span class="script">Evanie &amp; Sosthene</span>
+    MADE WITH LOVE · FAIT AVEC AMOUR<br>
+    12 December 2026 · 12 décembre 2026<br>
+    Emerald Green, Gold &amp; Ivory · Vert émeraude, or et ivoire
   </footer>
-  
-<script>
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZyyeuWr2u98wdL4WyvNgELVPyQvbQvHloA6k47ECVBZPSG5VKyw69FPmKYAvaSVhP/exec";
 
-const photoInput = document.getElementById("weddingPhotos");
-const uploadButton = document.getElementById("uploadPhotos");
-const uploadStatus = document.getElementById("uploadStatus");
 
-uploadButton.addEventListener("click", async () => {
-  const files = Array.from(photoInput.files || []);
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
 
-  if (!files.length) {
-    uploadStatus.textContent =
-      "Please select at least one photo. / Veuillez choisir au moins une photo.";
-    return;
-  }
+  <!-- Photo upload -->
+  <script>
+    // Paste the Web app URL from your NEW Google Apps Script deployment here (it ends in /exec)
+    const GOOGLE_SCRIPT_URL = "PASTE_YOUR_NEW_WEB_APP_URL_HERE";
 
-  if (files.length > 5) {
-    uploadStatus.textContent =
-      "Please upload no more than 5 photos at a time. / Maximum 5 photos à la fois.";
-    return;
-  }
+    (function () {
+      const photoInput = document.getElementById("weddingPhotos");
+      const uploadButton = document.getElementById("uploadPhotos");
+      const uploadStatus = document.getElementById("uploadStatus");
+      const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/heic"];
 
-  uploadButton.disabled = true;
-
-  try {
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-
-      if (!["image/jpeg", "image/png", "image/webp", "image/heic"].includes(file.type)) {
-        throw new Error(file.name + " is not a supported image.");
+      function say(en, fr) {
+        uploadStatus.innerHTML = en + (fr ? '<span class="fr">' + fr + "</span>" : "");
       }
 
-      if (file.size > 5 * 1024 * 1024) {
-        throw new Error(file.name + " is larger than 5 MB.");
+      uploadButton.addEventListener("click", async () => {
+        const files = Array.from(photoInput.files || []);
+
+        if (GOOGLE_SCRIPT_URL.indexOf("PASTE_") === 0) {
+          say("Photo upload is not set up yet.", "L'envoi de photos n'est pas encore configuré.");
+          return;
+        }
+        if (!files.length) {
+          say("Please select at least one photo.", "Veuillez choisir au moins une photo.");
+          return;
+        }
+        if (files.length > 5) {
+          say("Please upload no more than 5 photos at a time.", "Maximum 5 photos à la fois.");
+          return;
+        }
+
+        uploadButton.disabled = true;
+
+        try {
+          for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            // Some phones report HEIC photos with an empty type, so also check the extension
+            const isHeic = /\.heic$/i.test(file.name);
+            const type = file.type || (isHeic ? "image/heic" : "");
+
+            if (!ALLOWED.includes(type)) throw new Error(file.name + " is not a supported image.");
+            if (file.size > 5 * 1024 * 1024) throw new Error(file.name + " is larger than 5 MB.");
+
+            say("Uploading photo " + (i + 1) + " of " + files.length + "…",
+                "Envoi de la photo " + (i + 1) + " sur " + files.length + "…");
+
+            const base64 = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result).split(",")[1]);
+              reader.onerror = () => reject(new Error("Could not read " + file.name));
+              reader.readAsDataURL(file);
+            });
+
+            await fetch(GOOGLE_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ fileName: file.name, mimeType: type, data: base64 })
+            });
+          }
+
+          say("Thank you! Your photos were sent.", "Merci ! Vos photos ont été envoyées.");
+          photoInput.value = "";
+        } catch (error) {
+          say("Upload failed: " + error.message, "Échec de l'envoi. Veuillez réessayer.");
+        } finally {
+          uploadButton.disabled = false;
+        }
+      });
+    })();
+  </script>
+
+  <!-- Countdown + add-to-calendar -->
+  <script>
+    (function () {
+      const weddingDate = new Date("2026-12-12T09:30:00+01:00").getTime();
+      const ids = ["count-days", "count-hours", "count-minutes", "count-seconds"];
+      const els = ids.map(id => document.getElementById(id));
+      const message = document.getElementById("countdown-message");
+      const pad = n => String(n).padStart(2, "0");
+
+      function update() {
+        let remaining = weddingDate - Date.now();
+
+        if (remaining <= 0) {
+          els.forEach(el => el.textContent = "00");
+          message.textContent = "Today is your beautiful wedding day! / Aujourd'hui, c'est votre grand jour !";
+          return;
+        }
+
+        const days = Math.floor(remaining / 86400000); remaining %= 86400000;
+        const hours = Math.floor(remaining / 3600000); remaining %= 3600000;
+        const minutes = Math.floor(remaining / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+
+        els[0].textContent = pad(days);
+        els[1].textContent = pad(hours);
+        els[2].textContent = pad(minutes);
+        els[3].textContent = pad(seconds);
       }
 
-      uploadStatus.textContent =
-        "Preparing photo " + (i + 1) + " of " + files.length + "...";
+      update();
+      setInterval(update, 1000);
 
-      const base64 = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result).split(",")[1]);
-        reader.onerror = () => reject(new Error("Could not read " + file.name));
-        reader.readAsDataURL(file);
+      // Calendar links (09:30 to 16:30 Cameroon time = 08:30 to 15:30 UTC)
+      const title = "Wedding of Evanie & Sosthene";
+      const details = "Civil wedding 09:30 – Mairie d'Ekounou. Church wedding 12:30 – Espace Vert, Carrefour Mbombo. Cocktail 14:30.";
+      const where = "Yaoundé, Cameroon";
+
+      document.getElementById("google-cal").href =
+        "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+        "&text=" + encodeURIComponent(title) +
+        "&dates=20261212T083000Z/20261212T153000Z" +
+        "&details=" + encodeURIComponent(details) +
+        "&location=" + encodeURIComponent(where);
+
+      const ics = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Evanie and Sosthene//Wedding//EN",
+        "BEGIN:VEVENT",
+        "UID:evanie-sosthene-20261212@wedding",
+        "DTSTAMP:20261101T000000Z",
+        "DTSTART:20261212T083000Z",
+        "DTEND:20261212T153000Z",
+        "SUMMARY:" + title,
+        "DESCRIPTION:" + details,
+        "LOCATION:" + where,
+        "END:VEVENT", "END:VCALENDAR"
+      ].join("\r\n");
+
+      const icsLink = document.getElementById("ics-cal");
+      icsLink.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+      icsLink.download = "evanie-sosthene-wedding.ics";
+    })();
+  </script>
+
+  <!-- Slideshow (fade, swipe, keyboard, pause on hover) -->
+  <script>
+    (function () {
+      const photos = [
+        { src: "images/couple1.jpeg", alt: "Evanie and Sosthene together", caption: "A beautiful memory of Evanie & Sosthene" },
+        { src: "images/couple2.jpeg", alt: "A special moment for the couple", caption: "Two hearts, one story" },
+        { src: "images/couple3.jpeg", alt: "A treasured couple memory", caption: "A love story worth celebrating" },
+        { src: "images/couple4.jpeg", alt: "Evanie and Sosthene's love story", caption: "Forever begins with us" }
+      ];
+
+      const frame = document.getElementById("slideshow-frame");
+      const caption = document.getElementById("slideshow-caption");
+      const dotsBox = document.getElementById("slideshow-dots");
+      const prev = document.getElementById("slideshow-prev");
+      const next = document.getElementById("slideshow-next");
+      if (!frame || !caption || !dotsBox || !prev || !next) return;
+
+      let current = 0, timer = null;
+
+      // Build one <img> per photo; they sit stacked and fade in and out
+      const slides = photos.map((p, i) => {
+        const img = document.createElement("img");
+        img.className = "slide";
+        img.src = p.src;
+        img.alt = p.alt;
+        img.decoding = "async";
+        if (i > 0) img.loading = "lazy";
+        frame.insertBefore(img, prev);
+        return img;
       });
 
-      uploadStatus.textContent =
-        "Uploading photo " + (i + 1) + " of " + files.length + "...";
-
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify({
-          fileName: file.name,
-          mimeType: file.type,
-          data: base64
-        })
+      const dots = photos.map((p, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "slideshow-dot";
+        dot.setAttribute("aria-label", "Show photo " + (i + 1));
+        dot.addEventListener("click", () => { show(i); restart(); });
+        dotsBox.appendChild(dot);
+        return dot;
       });
-    }
 
-    uploadStatus.textContent =
-      "Upload request sent. Please check your Google Drive folder to confirm the photos arrived. / Demande envoyée. Vérifiez votre dossier Google Drive.";
+      function show(index) {
+        current = (index + photos.length) % photos.length;
+        slides.forEach((s, i) => s.classList.toggle("active", i === current));
+        dots.forEach((d, i) => {
+          d.classList.toggle("active", i === current);
+          d.setAttribute("aria-current", i === current ? "true" : "false");
+        });
+        caption.textContent = photos[current].caption;
+      }
 
-    photoInput.value = "";
-  } catch (error) {
-    uploadStatus.textContent =
-      "Upload failed: " + error.message +
-      " / Échec de l'envoi. Veuillez réessayer.";
-  } finally {
-    uploadButton.disabled = false;
-  }
-});
-</script>
-  
-<script>
-(function () {
-  const weddingDate = new Date("2026-12-12T09:30:00+01:00").getTime();
+      function restart() {
+        clearInterval(timer);
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        timer = setInterval(() => show(current + 1), 5000);
+      }
 
-  function updateCountdown() {
-    const now = Date.now();
-    let remaining = weddingDate - now;
+      prev.addEventListener("click", () => { show(current - 1); restart(); });
+      next.addEventListener("click", () => { show(current + 1); restart(); });
 
-    const message = document.getElementById("countdown-message");
+      // Pause while hovering
+      frame.addEventListener("mouseenter", () => clearInterval(timer));
+      frame.addEventListener("mouseleave", restart);
 
-    if (remaining <= 0) {
-      ["count-days", "count-hours", "count-minutes", "count-seconds"]
-        .forEach(id => document.getElementById(id).textContent = "00");
+      // Swipe on phones
+      let startX = null;
+      frame.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
+      frame.addEventListener("touchend", e => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) { show(current + (dx < 0 ? 1 : -1)); restart(); }
+        startX = null;
+      });
 
-      message.textContent = "Today is your beautiful wedding day! / Aujourd'hui, c'est votre grand jour !";
-      return;
-    }
+      // Arrow keys
+      document.getElementById("slideshow").addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") { show(current - 1); restart(); }
+        if (e.key === "ArrowRight") { show(current + 1); restart(); }
+      });
 
-    const days = Math.floor(remaining / 86400000);
-    remaining %= 86400000;
+      show(0);
+      restart();
+    })();
+  </script>
 
-    const hours = Math.floor(remaining / 3600000);
-    remaining %= 3600000;
-
-    const minutes = Math.floor(remaining / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
-
-    document.getElementById("count-days").textContent = String(days).padStart(2, "0");
-    document.getElementById("count-hours").textContent = String(hours).padStart(2, "0");
-    document.getElementById("count-minutes").textContent = String(minutes).padStart(2, "0");
-    document.getElementById("count-seconds").textContent = String(seconds).padStart(2, "0");
-  }
-
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-})();
-</script>
-
-<script>
-(function () {
-  const photos = [
-    {
-      src: "images/couple1.jpeg",
-      alt: "Evanie and Sosthene together",
-      caption: "A beautiful memory of Evanie & Sosthene"
-    },
-    {
-      src: "images/couple2.jpeg",
-      alt: "A special moment for the couple",
-      caption: "Two hearts, one story"
-    },
-    {
-      src: "images/couple3.jpeg",
-      alt: "A treasured couple memory",
-      caption: "A love story worth celebrating"
-    },
-    {
-      src: "images/couple4.jpeg",
-      alt: "Evanie and Sosthene's love story",
-      caption: "Forever begins with us"
-    }
-  ];
-
-  const image = document.getElementById("slideshow-image");
-  const caption = document.getElementById("slideshow-caption");
-  const dotsContainer = document.getElementById("slideshow-dots");
-  const previous = document.getElementById("slideshow-prev");
-  const next = document.getElementById("slideshow-next");
-
-  if (!image || !caption || !dotsContainer || !previous || !next) return;
-
-  let current = 0;
-  let timer;
-
-  dotsContainer.innerHTML = "";
-
-  photos.forEach((photo, index) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "slideshow-dot";
-    dot.setAttribute("aria-label", "Show photo " + (index + 1));
-    dot.addEventListener("click", () => showPhoto(index));
-    dotsContainer.appendChild(dot);
-  });
-
-  function showPhoto(index) {
-    current = (index + photos.length) % photos.length;
-
-    image.src = photos[current].src;
-    image.alt = photos[current].alt;
-    caption.textContent = photos[current].caption;
-
-    Array.from(dotsContainer.children).forEach((dot, i) => {
-      dot.classList.toggle("active", i === current);
-      dot.setAttribute("aria-current", i === current ? "true" : "false");
-    });
-
-    restartTimer();
-  }
-
-  function restartTimer() {
-    clearInterval(timer);
-    timer = setInterval(() => {
-      showPhoto(current + 1);
-    }, 4000);
-  }
-
-  previous.addEventListener("click", () => showPhoto(current - 1));
-  next.addEventListener("click", () => showPhoto(current + 1));
-
-  showPhoto(0);
-})();
-</script>
+  <!-- Scroll reveal -->
+  <script>
+    (function () {
+      const items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach(el => el.classList.add("visible"));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(el => io.observe(el));
+    })();
+  </script>
 
 </body>
 </html>
